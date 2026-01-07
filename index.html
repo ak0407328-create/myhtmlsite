@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Virat Kohli - The King of Modern Cricket</title>
+    <link rel="stylesheet" href="j.js">
+    <!-- Google Fonts for modern typography -->
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome for cricket icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        /* Global styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Roboto', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f4f4f4;
+            scroll-behavior: smooth; /* Smooth scrolling */
+        }
+        /* Navigation bar */
+        nav {
+            background-color: #000; /* Black */
+            color: #fff;
+            padding: 1rem;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 100;
+        }
+        nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+        }
+        nav a {
+            color: #fff;
+            text-decoration: none;
+            font-weight: 700;
+        }
+        nav a:hover {
+            color: #ffd700; /* Gold on hover */
+        }
+        /* Sections */
+        section {
+            padding: 4rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        h2 {
+            text-align: center;
+            margin-bottom: 2rem;
+            color: #007bff; /* Blue */
+            font-size: 2.5rem;
+        }
+        /* Hero section */
+        #hero {
+            background: linear-gradient(to right, #007bff, #000); /* Blue to black gradient */
+            color: #fff;
+            text-align: center;
+            padding: 8rem 2rem 4rem;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        #hero img {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            margin-bottom: 1rem;
+        }
+        #hero h1 {
+            font-size: 3rem;
+            margin-bottom: 0.5rem;
+        }
+        #hero p {
+            font-size: 1.5rem;
+            color: #ffd700; /* Gold tagline */
+        }
+        /* About section */
+        #about {
+            background-color: #fff;
+        }
+        #about p {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+        }
+        /* Stats section - using cards */
+        #stats {
+            background-color: #f4f4f4;
+        }
+        .stats-container {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            gap: 2rem;
+        }
+        .stat-card {
+            background-color: #fff;
+            border: 2px solid #007bff;
+            border-radius: 10px;
+            padding: 2rem;
+            text-align: center;
+            width: 300px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        .stat-card h3 {
+            color: #000;
+            margin-bottom: 1rem;
+        }
+        .stat-card ul {
+            list-style: none;
+        }
+        .stat-card li {
+            margin-bottom: 0.5rem;
+        }
+        /* Records section */
+        #records {
+            background-color: #fff;
+        }
+        .records-list {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 2rem;
+        }
+        .record-item {
+            background-color: #f4f4f4;
+            border-left: 5px solid #ffd700;
+            padding: 1rem;
+            width: 300px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .record-item i {
+            color: #007bff;
+            margin-right: 0.5rem;
+        }
+        /* Gallery section */
+        #gallery {
+            background-color: #f4f4f4;
+        }
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+        }
+        .gallery-grid img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 10px;
+        }
+        /* News section */
+        #news {
+            background-color: #fff;
+        }
+        .news-item {
+            background-color: #f4f4f4;
+            margin-bottom: 1rem;
+            padding: 1rem;
+            border-radius: 10px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .news-item h4 {
+            color: #007bff;
+        }
+        /* Contact section */
+        #contact {
+            background-color: #f4f4f4;
+        }
+        form {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        input, textarea {
+            width: 100%;
+            padding: 0.5rem;
+            margin-bottom: 1rem;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+        button {
+            background-color: #007bff;
+            color: #fff;
+            padding: 0.5rem 1rem;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #0056b3;
+        }
+        /* Footer */
+        footer {
+            background-color: #000;
+            color: #fff;
+            text-align: center;
+            padding: 1rem;
+        }
+        /* Responsive design */
+        @media (max-width: 768px) {
+            nav ul {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            #hero h1 {
+                font-size: 2rem;
+            }
+            .stats-container {
+                flex-direction: column;
+                align-items: center;
+            }
+            .records-list {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation bar -->
+    <nav>
+        <ul>
+            <li><a href="#hero">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#stats">Stats</a></li>
+            <li><a href="#records">Records</a></li>
+            <li><a href="#gallery">Gallery</a></li>
+            <li><a href="#news">News</a></li>
+            <li><a href="#contact">Fan Messages</a></li>
+        </ul>
+    </nav>
+
+    <!-- Hero section -->
+    <section id="hero">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/9/9b/Virat_Kohli_in_PMO_New_Delhi.jpg" alt="Virat Kohli"> <!-- Placeholder image -->
+        <h1>Virat Kohli</h1>
+        <p>The King of Modern Cricket</p>
+    </section>
+
+    <!-- About section -->
+    <section id="about">
+        <h2>About Virat Kohli</h2>
+        <p>Virat Kohli, born on November 5, 1988, in Delhi, India, is one of the greatest cricketers of all time. He started his cricket journey at a young age, debuting for India in 2008. Known for his aggressive batting style, leadership as captain, and numerous records, Kohli has revolutionized modern cricket. His achievements include being the fastest batsman to reach 10,000 ODI runs and leading India to multiple ICC victories.</p>
+    </section>
+
+    <!-- Career Stats section -->
+    <section id="stats">
+        <h2>Career Stats</h2>
+        <div class="stats-container">
+            <div class="stat-card">
+                <h3><i class="fas fa-baseball-ball"></i> Tests</h3> <!-- Cricket icon -->
+                <ul>
+                    <li>Matches: 123</li>
+                    <li>Runs: 9,230</li>
+                    <li>Average: 49.29</li>
+                    <li>Centuries: 30</li>
+                </ul>
+            </div>
+            <div class="stat-card">
+                <h3><i class="fas fa-baseball-ball"></i> ODIs</h3>
+                <ul>
+                    <li>Matches: 308</li>
+                    <li>Runs: 14,597</li>
+                    <li>Average: 59.07</li>
+                    <li>Centuries: 53</li>
+                </ul>
+            </div>
+            <div class="stat-card">
+                <h3><i class="fas fa-baseball-ball"></i> T20Is</h3>
+                <ul>
+                    <li>Matches: 125</li>
+                    <li>Runs: 4,188</li>
+                    <li>Average: 48.65</li>
+                    <li>Centuries: 1</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Records & Achievements section -->
+    <section id="records">
+        <h2>Records & Achievements</h2>
+        <div class="records-list">
+            <div class="record-item">
+                <i class="fas fa-trophy"></i> <strong>Fastest to 10,000 ODI Runs:</strong> Achieved in 205 innings.
+            </div>
+            <div class="record-item">
+                <i class="fas fa-trophy"></i> <strong>ICC ODI Player of the Year:</strong> Won multiple times (2012, 2017, 2018).
+            </div>
+            <div class="record-item">
+                <i class="fas fa-trophy"></i> <strong>World Cup Victories:</strong> Led India to 2011 World Cup win as captain.
+            </div>
+            <div class="record-item">
+                <i class="fas fa-trophy"></i> <strong>Most Centuries in ODIs:</strong> 43, surpassing Sachin Tendulkar.
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery section -->
+    <section id="gallery">
+        <h2>Gallery</h2>
+        <div class="gallery-grid">
+            <img src="https://i0.wp.com/crictoday.com/wp-content/uploads/2022/09/virat-kohli-8.png?fit=1200%2C675&ssl=1" 
+            alt="Virat Kohli Batting">
+            <img src="https://images.hindustantimes.com/img/2022/01/15/1600x900/kohli-blazer-getty_1642252883819_1642252890472.jpg" 
+            alt="Virat Kohli as Captain">
+            <img src="https://www.livemint.com/lm-img/img/2025/03/16/original/ANI-20250310280-0_1742107495516.jpg"
+             alt="Virat Kohli with Trophy">
+            <img src="https://img.cricketnmore.com/uploads/2020/02/Virat-Kohli-Fielding.jpg"
+             alt="Virat Kohli Fielding">
+        </div>
+    </section>
+
+    <!-- News / Updates section -->
+    <section id="news">
+        <h2>News & Updates</h2>
+        <div class="news-item">
+            <h4>Latest Match: India vs Australia (T20I)</h4>
+            <p>Kohli scored a blistering 82 in the recent T20I, leading India to victory. Highlights available on YouTube.</p>
+        </div>
+        <div class="news-item">
+            <h4>Record Broken: 43rd ODI Century</h4>
+            <p>Virat Kohli smashed his 43rd ODI century against South Africa, cementing his legacy.</p>
+        </div>
+    </section>
+
+    <!-- Contact / Fan Section -->
+    <section id="contact">
+        <h2>Fan Messages</h2>
+        <form id="fanForm">
+            <input type="text" id="name" placeholder="Your Name" required>
+            <input type="email" id="email" placeholder="Your Email" required>
+            <textarea id="message" placeholder="Your Message for Virat" rows="5" required></textarea>
+            <button type="submit">Send Message</button>
+        </form>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2023 Virat Kohli Fan Site. All rights reserved.</p>
+    </footer>
+
+    <!-- JavaScript for interactivity -->
+    <script>
+        // Handle form submission for fan messages
+        document.getElementById('fanForm').addEventListener('submit', function(event) {
+            event.preventDefault(); // Prevent default form submission
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            const message = document.getElementById('message').value;
+            alert(`Thank you, ${name}! Your message has been sent. (Note: This is a demo - in a real site, this would be processed server-side.)`);
+            // Reset form
+            this.reset();
+        });
+    </script>
+</body>
+</html>
